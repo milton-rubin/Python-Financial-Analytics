@@ -20,6 +20,7 @@
 | `tails` | Walk-forward tail-event probabilities; empirical tail dependence |
 | `fixed_income` | Price, yield, duration, convexity, DV01, zero curve bootstrap, Cetes |
 | `portfolio` | Minimum variance, maximum Sharpe, risk parity |
+| `black_litterman` | Equilibrium priors and posterior expected returns from investor views |
 | `econometrics` | Newey–West regression, CAPM, stationarity and ARCH diagnostics |
 
 ## Quick start
@@ -31,11 +32,37 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 pytest
 python examples/run_analysis.py              # writes reports/ including dashboard.html
+python examples/run_black_litterman.py       # illustrative posterior-return update
 python -m finanalytics my_prices.csv         # risk report for your own data
 ```
 
 Real market data: `pip install -e ".[market-data]"` and add `--ticker SPY`.
 Step-by-step notebook: [`notebooks/walkthrough.ipynb`](notebooks/walkthrough.ipynb).
+
+## Black-Litterman portfolio views
+
+The `finanalytics.black_litterman` module combines equilibrium returns implied by market weights
+with explicit investor views and their uncertainty. It returns prior expected returns, posterior
+expected returns and the conditional covariance of the expected-return estimate. All inputs must
+use a consistent annual frequency.
+
+```python
+from finanalytics.black_litterman import posterior_returns
+
+result = posterior_returns(
+    covariance=annual_covariance,
+    market_weights=market_weights,
+    pick_matrix=views_matrix,
+    views=views_vector,
+    view_covariance=views_uncertainty,
+)
+print(result["posterior_returns"])
+```
+
+The example `examples/run_black_litterman.py` uses illustrative synthetic moments and a single
+relative-return view. Posterior returns are model outputs conditional on the inputs, not forecasts
+or investment recommendations. The posterior covariance returned here describes uncertainty in
+the expected-return estimate; it is not the full predictive covariance of realized returns.
 
 ## Demonstration output (simulated data)
 

@@ -1,6 +1,7 @@
 """Market risk, portfolio, fixed income and time series tools."""
 
 from . import (
+           black_litterman,
            data,
            econometrics,
            fixed_income,
@@ -12,6 +13,6 @@ from . import (
            tails,
 )
 
-__all__ = ["data", "econometrics", "fixed_income", "performance", "portfolio", "regimes",
+__all__ = ["black_litterman", "data", "econometrics", "fixed_income", "performance", "portfolio", "regimes",
            "risk", "strategy", "tails"]
 __version__ = "0.1.0"
